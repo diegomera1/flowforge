@@ -64,7 +64,23 @@ export async function consume(batch:MessageBatch<Notice>,env:Bindings){
 
 export async function recover(env:Bindings){
  const now=Date.now()
- await env.DB.prepare("UPDATE dispatch SET state='pending' WHERE state='queued' AND updated<?").bind(now-300000).run()
+ // A worker can stop after the queue acknowledged the launch. Redelivery of
+ // that message is not sufficient: its workflow ID has already been used.
+ // Reconcile the idempotent destination first, then park only inactive work.
+ await env.DB.batch([
+   env.DB.prepare(`UPDATE runs SET state='succeeded',updated=? WHERE state='running' AND updated<?
+     AND EXISTS(SELECT 1 FROM effects WHERE run_id=runs.id)`).bind(now,now-120000),
+   env.DB.prepare(`INSERT INTO failures(run_id,generation,reason,recorded)
+     SELECT id,generation,CASE WHEN state='waiting' THEN 'approval_timeout' ELSE 'interrupted' END,?
+     FROM runs WHERE ((state IN ('running','approved') AND updated<? AND NOT EXISTS
+        (SELECT 1 FROM attempts a WHERE a.run_id=runs.id AND a.generation=runs.generation AND a.started>?))
+       OR (state='queued' AND updated<? AND EXISTS (SELECT 1 FROM dispatch d
+         WHERE d.run_id=runs.id AND d.generation=runs.generation AND d.kind='start' AND d.state='handled'))
+       OR (state='waiting' AND updated<?))
+       AND NOT EXISTS (SELECT 1 FROM effects WHERE run_id=runs.id)
+       ON CONFLICT(run_id,generation) DO NOTHING`).bind(now,now-120000,now-120000,now-300000,now-1800000),
+   env.DB.prepare("UPDATE dispatch SET state='pending' WHERE state='queued' AND updated<?").bind(now-300000),
+ ])
  const pending=await env.DB.prepare(`SELECT run_id runId,generation,kind FROM dispatch
     WHERE state='pending' ORDER BY updated LIMIT 40`).all<Notice>()
  for(const item of pending.results)await dispatch(env,item)
