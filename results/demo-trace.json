@@ -1,0 +1,196 @@
+{
+  "environment": "Wrangler local, simulated integrations",
+  "recorded": "2027-01-01T02:06:09.542Z",
+  "stats": {
+    "total": 4,
+    "completed": 4,
+    "waiting": 0,
+    "dead": 0,
+    "effects": 4
+  },
+  "traces": [
+    {
+      "id": "8ea50af9ab01e77f58069d34",
+      "name": "Review customer credit",
+      "event_id": "ret-e95d4ec",
+      "reference": "RET-1028",
+      "generation": 1,
+      "state": "succeeded",
+      "attempts": 2,
+      "effects": 1,
+      "entries": [
+        {
+          "elapsed_ms": 0,
+          "generation": 1,
+          "step": "queued"
+        },
+        {
+          "elapsed_ms": 1018,
+          "generation": 1,
+          "step": "waiting"
+        },
+        {
+          "elapsed_ms": 3016,
+          "generation": 1,
+          "step": "approved"
+        },
+        {
+          "elapsed_ms": 4035,
+          "generation": 1,
+          "step": "running"
+        },
+        {
+          "elapsed_ms": 4042,
+          "generation": 1,
+          "step": "attempt.1.timeout"
+        },
+        {
+          "elapsed_ms": 5049,
+          "generation": 1,
+          "step": "attempt.2.reused"
+        },
+        {
+          "elapsed_ms": 5051,
+          "generation": 1,
+          "step": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "d695bf70c6e2f460c2cd2b82",
+      "name": "Hourly operations digest",
+      "event_id": "hourly-499658",
+      "reference": "UTC interval 499658",
+      "generation": 1,
+      "state": "succeeded",
+      "attempts": 1,
+      "effects": 1,
+      "entries": [
+        {
+          "elapsed_ms": 0,
+          "generation": 1,
+          "step": "queued"
+        },
+        {
+          "elapsed_ms": 1021,
+          "generation": 1,
+          "step": "running"
+        },
+        {
+          "elapsed_ms": 1027,
+          "generation": 1,
+          "step": "attempt.1.created"
+        },
+        {
+          "elapsed_ms": 1030,
+          "generation": 1,
+          "step": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "39e8ef9c4f9cff86f6ddf00c",
+      "name": "Replenish stock",
+      "event_id": "ev-stock-77",
+      "reference": "SKU-776",
+      "generation": 2,
+      "state": "succeeded",
+      "attempts": 4,
+      "effects": 1,
+      "entries": [
+        {
+          "elapsed_ms": 0,
+          "generation": 1,
+          "step": "queued"
+        },
+        {
+          "elapsed_ms": 1020,
+          "generation": 1,
+          "step": "running"
+        },
+        {
+          "elapsed_ms": 1034,
+          "generation": 1,
+          "step": "attempt.1.503"
+        },
+        {
+          "elapsed_ms": 2044,
+          "generation": 1,
+          "step": "attempt.2.503"
+        },
+        {
+          "elapsed_ms": 4054,
+          "generation": 1,
+          "step": "attempt.3.503"
+        },
+        {
+          "elapsed_ms": 4058,
+          "generation": 1,
+          "step": "dead"
+        },
+        {
+          "elapsed_ms": 16404,
+          "generation": 2,
+          "step": "queued"
+        },
+        {
+          "elapsed_ms": 17422,
+          "generation": 2,
+          "step": "running"
+        },
+        {
+          "elapsed_ms": 17425,
+          "generation": 2,
+          "step": "attempt.1.created"
+        },
+        {
+          "elapsed_ms": 17428,
+          "generation": 2,
+          "step": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "cb9dfa5d53bc63c52def1aff",
+      "name": "Reserve inventory",
+      "event_id": "ev-reserve-164",
+      "reference": "LAB-042",
+      "generation": 1,
+      "state": "succeeded",
+      "attempts": 3,
+      "effects": 1,
+      "entries": [
+        {
+          "elapsed_ms": 0,
+          "generation": 1,
+          "step": "queued"
+        },
+        {
+          "elapsed_ms": 1030,
+          "generation": 1,
+          "step": "running"
+        },
+        {
+          "elapsed_ms": 1041,
+          "generation": 1,
+          "step": "attempt.1.503"
+        },
+        {
+          "elapsed_ms": 2059,
+          "generation": 1,
+          "step": "attempt.2.503"
+        },
+        {
+          "elapsed_ms": 4066,
+          "generation": 1,
+          "step": "attempt.3.created"
+        },
+        {
+          "elapsed_ms": 4069,
+          "generation": 1,
+          "step": "succeeded"
+        }
+      ]
+    }
+  ]
+}
