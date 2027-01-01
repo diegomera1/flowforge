@@ -1,0 +1,72 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "flowforge-local",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "vars": {
+    "LOCAL_DEMO": "enabled"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "flowforge-demo",
+      "database_id": "00000000-0000-4000-8000-000000000005",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "INPUTS",
+      "bucket_name": "flowforge-local-inputs"
+    }
+  ],
+  "workflows": [
+    {
+      "binding": "PIPELINE",
+      "name": "flowforge-local-runs",
+      "class_name": "Pipeline"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "INBOX",
+        "queue": "flowforge-pending"
+      },
+      {
+        "binding": "DEAD",
+        "queue": "flowforge-failed"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "flowforge-pending",
+        "max_batch_size": 10,
+        "max_batch_timeout": 1,
+        "max_retries": 3,
+        "dead_letter_queue": "flowforge-failed"
+      },
+      {
+        "queue": "flowforge-failed",
+        "max_batch_size": 10,
+        "max_batch_timeout": 1,
+        "max_retries": 3
+      }
+    ]
+  },
+  "triggers": {
+    "crons": [
+      "0 * * * *",
+      "*/5 * * * *"
+    ]
+  }
+}
