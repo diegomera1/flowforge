@@ -58,8 +58,8 @@ export async function accept(env:Bindings,input:EventData,source:'webhook'|'simu
    replay=!created?.results.length
  }
  if(replay && (prior??await lookup())?.fingerprint!==fingerprint)throw new Fault('event_id_reused',409)
- const rows=await env.DB.prepare('SELECT id,generation,state FROM runs WHERE event_id=? ORDER BY rule_id')
-   .bind(input.id).all<{id:string;generation:number;state:string}>()
+ const rows=await env.DB.prepare('SELECT id,generation,state,name,rule_id FROM runs WHERE event_id=? ORDER BY rule_id')
+   .bind(input.id).all<{id:string;generation:number;state:string;name:string;rule_id:string}>()
  for(const row of rows.results){
    if(row.state==='queued')await dispatch(env,{runId:row.id,generation:row.generation,kind:'start'})
  }

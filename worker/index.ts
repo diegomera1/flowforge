@@ -1,7 +1,7 @@
 import {Hono,type Context} from 'hono'
 import {getCookie,setCookie} from 'hono/cookie'
 import {z} from 'zod'
-import {event,rule,scheduleEvent,type Role,type Session,type Rule,type Run} from '../shared/domain'
+import {event,rule,scheduleEvent,states,type Role,type Session,type Rule,type Run} from '../shared/domain'
 import {Fault,type Service,type Bindings,readRun,columns} from './platform'
 import {accept,sha,signature,verify} from './webhooks'
 import {consume,dispatch,recover} from './outbox'
@@ -14,7 +14,8 @@ const gate=(c:Context<Service>,role:Role)=>{
 }
 async function body(c:Context<Service>):Promise<unknown>{
  if(!c.req.header('Content-Type')?.startsWith('application/json'))throw new Fault('json_required',415)
- if(Number(c.req.header('Content-Length'))>16384)throw new Fault('payload_too_large',413)
+ const length=Number(c.req.header('Content-Length'))
+ if(!Number.isFinite(length)||length<1||length>16384)throw new Fault('payload_too_large',413)
  return c.req.json().catch(()=>{throw new Fault('invalid_json',400)})
 }
 const generation=z.number().int().min(1).max(10)
@@ -104,12 +105,35 @@ app.post('/api/hourly',async c=>{
  const result=await accept(c.env,scheduleEvent(Date.now()),'schedule')
  return c.json(result,result.replay?200:202)
 })
+const listQuery=z.strictObject({
+ status:z.enum(states).optional(),
+ rule:z.string().regex(/^[a-z0-9-]{2,40}$/).optional(),
+ before:z.string().regex(/^\d{13}_[a-f0-9]{24}$/).optional(),
+ limit:z.coerce.number().int().min(1).max(100).default(25),
+ q:z.string().trim().max(80).optional()
+})
 app.get('/api/runs',async c=>{
- const records=await c.env.DB.prepare(columns+' ORDER BY r.created DESC,r.rowid DESC LIMIT 150').all<Run>()
+ const f=listQuery.parse(c.req.query())
+ const clauses:string[]=[],params:Array<string|number>=[]
+ if(f.status){clauses.push('r.state=?');params.push(f.status)}
+ if(f.rule){clauses.push('r.rule_id=?');params.push(f.rule)}
+ if(f.q){
+   clauses.push('(instr(lower(e.reference),lower(?))>0 OR instr(lower(e.id),lower(?))>0 OR instr(lower(r.name),lower(?))>0)')
+   params.push(f.q,f.q,f.q)
+ }
+ if(f.before){
+   clauses.push('(r.created,r.id)<(?,?)')
+   params.push(Number(f.before.slice(0,13)),f.before.slice(14))
+ }
+ const where=clauses.length?' WHERE '+clauses.join(' AND '):''
+ const records=await c.env.DB.prepare(columns+where+' ORDER BY r.created DESC,r.id DESC LIMIT ?')
+   .bind(...params,f.limit+1).all<Run>()
+ const runs=records.results.slice(0,f.limit),last=runs.at(-1)
+ const next=records.results.length>f.limit&&last?last.created+'_'+last.id:null
  const stats=await c.env.DB.prepare(`SELECT COUNT(*) total,COALESCE(SUM(state='succeeded'),0) completed,
  COALESCE(SUM(state='waiting'),0) waiting,COALESCE(SUM(state='dead'),0) dead,
  (SELECT COUNT(*) FROM effects) effects FROM runs`).first()
- return c.json({runs:records.results,stats})
+ return c.json({runs,stats,next})
 })
 app.get('/api/runs/:id',async c=>{
  const db=c.env.DB,id=c.req.param('id')
