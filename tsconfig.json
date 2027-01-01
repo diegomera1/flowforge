@@ -25,7 +25,6 @@
   "include": [
     "src",
     "shared",
-    "tests",
     "e2e",
     "*.ts"
   ]
