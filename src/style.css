@@ -938,6 +938,11 @@ dialog .meta {
   background: #ae3921;
   box-shadow: 0 0 0 1px #ae3921;
 }
+.effect.provisional,
+.effect.provisional small {
+  color: #765212;
+  background: #fff4d5;
+}
 .log small,
 .effect small {
   font-size: 12.5px;

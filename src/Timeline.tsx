@@ -265,10 +265,11 @@ export function Timeline({
               ))}
             </div>
             {data.effect && (
-              <div className="effect">
-                <Check />
+              <div className={run.state === 'succeeded' ? 'effect' : 'effect provisional'}>
+                {run.state === 'succeeded' ? <Check /> : <Clock3 />}
                 <span>
-                  Recorded once · {actionLabel[data.effect.action]}
+                  {run.state === 'succeeded' ? 'Recorded once' : 'Saved · Awaiting confirmation'} ·{' '}
+                  {actionLabel[data.effect.action]}
                   <small>
                     Simulated provider · {format(data.effect.amount)} · generation{' '}
                     {data.effect.generation}
