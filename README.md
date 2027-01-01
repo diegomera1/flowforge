@@ -2,6 +2,8 @@
 
 **In development · Verified locally on synthetic data · No external provider**
 
+[Watch the local demo · 59 s](docs/demo.mp4) · [English captions](docs/demo.en.vtt) · [Subtítulos en español](docs/demo.es.vtt)
+
 [Español](README.es.md) · [API contract](contract/openapi.json) · [Test evidence](docs/evidence.md) · [Decision records](docs/adr/001-delivery.md) · [Study guide](docs/study.md)
 
 A warehouse may receive an order webhook twice or lose a reply after reserving stock. A blanket retry risks double reservation. A blanket refusal leaves valid work unfinished. FlowForge lets an operator trace one event across each attempt, request review for sensitive actions and recover failures without changing the effect key.

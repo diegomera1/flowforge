@@ -2,6 +2,8 @@
 
 **In development · Demostración local con datos sintéticos.**
 
+[Ver la demo local · 59 s](docs/demo.mp4) · [Subtítulos en español](docs/demo.es.vtt) · [English captions](docs/demo.en.vtt)
+
 [English](README.md) · [API](contract/openapi.json) · [Resultados](docs/evidence.md) · [Guía de estudio](docs/study.md)
 
 Una bodega recibe la misma orden dos veces. Además, el sistema de inventario puede guardar una reserva y perder la respuesta. Para evitar una segunda reserva, FlowForge separa los intentos de entrega del identificador del efecto. Cada crédito exige revisión.

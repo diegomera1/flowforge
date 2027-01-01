@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.680
+Open a local workflow. Signed input, conditions and test actions stay visible together.
+
+00:00:03.680 --> 00:00:09.420
+Two simulated errors trigger exponential backoff. The third attempt succeeds.
+
+00:00:09.420 --> 00:00:13.700
+A customer credit always requires a human decision. The database enforces this rule.
+
+00:00:13.700 --> 00:00:19.460
+Simulate a lost reply. Only the local test provider receives this event.
+
+00:00:19.460 --> 00:00:23.640
+Send the identical signed event twice. The duplicate links back to one execution.
+
+00:00:23.640 --> 00:00:27.220
+The queue starts the workflow. No provider attempt is allowed while it waits.
+
+00:00:27.220 --> 00:00:33.180
+A separate demo role checks the stored amount and the exact execution generation.
+
+00:00:33.180 --> 00:00:38.940
+The first write succeeded. A retry reuses its effect after the simulated lost reply.
+
+00:00:38.940 --> 00:00:47.080
+An unrelated outage has exhausted retries. Its error record is available for recovery.
+
+00:00:47.080 --> 00:00:49.680
+Restore the provider and start a new generation with the original business key.
+
+00:00:49.680 --> 00:00:55.640
+The audit trail spans both generations. Four attempts produced one effect.
+
+00:00:55.640 --> 00:00:58.640
+Search every run by reference, workflow, event ID or status.
+

@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.680
+El flujo muestra el evento firmado, sus condiciones y las acciones de prueba.
+
+00:00:03.680 --> 00:00:09.420
+Tras dos errores simulados aumenta la espera entre intentos. El tercero tiene éxito.
+
+00:00:09.420 --> 00:00:13.700
+Cada crédito exige una decisión humana. La base de datos aplica esta regla.
+
+00:00:13.700 --> 00:00:19.460
+Se simula una respuesta perdida. Solo el proveedor local recibe el evento.
+
+00:00:19.460 --> 00:00:23.640
+Enviar dos veces el mismo evento firmado conduce a una sola ejecución.
+
+00:00:23.640 --> 00:00:27.220
+La cola inicia el proceso. El proveedor espera la autorización humana.
+
+00:00:27.220 --> 00:00:33.180
+Un perfil de revisión comprueba el monto y la generación exacta de la ejecución.
+
+00:00:33.180 --> 00:00:38.940
+La primera escritura se guardó. El reintento la reutiliza tras perder la respuesta.
+
+00:00:38.940 --> 00:00:47.080
+Otra interrupción agotó los reintentos. El error ya se puede revisar.
+
+00:00:47.080 --> 00:00:49.680
+Restaurar el proveedor inicia otra generación y conserva la clave original.
+
+00:00:49.680 --> 00:00:55.640
+La auditoría abarca ambas generaciones. Cuatro intentos produjeron un solo efecto.
+
+00:00:55.640 --> 00:00:58.640
+Busca por referencia, flujo de trabajo, identificador de evento o estado.
+
