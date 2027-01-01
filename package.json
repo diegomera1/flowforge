@@ -12,8 +12,8 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
     "build": "npm run typecheck && vite build",
     "test": "vitest run",
-    "lint": "biome check src worker tests e2e scripts *.ts",
-    "format": "biome check --write src worker tests e2e scripts *.ts",
+    "lint": "biome check src shared worker tests e2e scripts *.ts",
+    "format": "biome check --write src shared worker tests e2e scripts *.ts",
     "e2e": "npm run build && playwright test",
     "demo": "node scripts/send.mjs",
     "drill": "node scripts/restart-test.mjs"
