@@ -8,6 +8,14 @@
 
 Una bodega recibe la misma orden dos veces. Además, el sistema de inventario puede guardar una reserva y perder la respuesta. Para evitar una segunda reserva, FlowForge separa los intentos de entrega del identificador del efecto. Cada crédito exige revisión.
 
+## Recorrido técnico
+
+![Reintentar sin repetir el efecto](docs/decision.es.svg)
+
+Sigue LAB-042 a través de dos fallos temporales y un intento correcto. El identificador de la entrega y la clave del efecto tienen responsabilidades distintas. Un reenvío no puede autorizar por sí solo una acción sensible.
+
+[Pruebas y resultados](docs/evidence.md) · [Guía de estudio](docs/study.md) · [Asistencia de IA](docs/AI-ASSISTANCE.md)
+
 ## Ejecutar en local
 
 Con Node 24.22.3 y npm 11, desde la raíz del repositorio, ejecuta lo siguiente.

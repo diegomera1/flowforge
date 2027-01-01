@@ -33,6 +33,14 @@ Open [the studio](http://127.0.0.1:6215/). Stop the process with Control+C. Setu
 
 The builder accepts an allowlisted trigger, a minimum value in USD, one simulated action and an optional review gate. Credits always require a reviewer. The simulator fans out to all enabled rules matching the trigger. A status conflict preserves the old version. Search all runs by reference, workflow, event or status.
 
+## Engineering walkthrough
+
+![Retry without repeating the effect](docs/decision.en.svg)
+
+Follow LAB-042 through two temporary service failures and one successful attempt. Separate the identity of the delivery from the key of the business effect. A replay cannot authorize a sensitive action on its own.
+
+[Reproduce the checks](docs/evidence.md) · [Study guide](docs/study.md) · [AI assistance](docs/AI-ASSISTANCE.md)
+
 ## Architecture
 
 ```mermaid
